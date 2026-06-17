@@ -107,11 +107,41 @@ async function runJob(id) {
   alert(`Job ${id} executed. Check logs page.`);
 }
 
+// Default target values per job type, used to adapt the form.
+const TARGET_DEFAULTS = {
+  http_ping: "https://example.com",
+  python_script: "scripts/cleanup_temp.py",
+};
+
+function syncTargetField() {
+  const jobType = document.getElementById("job_type").value;
+  const label = document.getElementById("target-label");
+  const target = document.getElementById("target");
+
+  if (jobType === "python_script") {
+    label.textContent = "Target script path:";
+    target.placeholder = TARGET_DEFAULTS.python_script;
+  } else {
+    label.textContent = "Target URL:";
+    target.placeholder = TARGET_DEFAULTS.http_ping;
+  }
+
+  // Only swap the value if it's empty or still the other type's default,
+  // so we don't clobber something the user typed.
+  const otherDefaults = Object.values(TARGET_DEFAULTS);
+  if (target.value.trim() === "" || otherDefaults.includes(target.value.trim())) {
+    target.value = TARGET_DEFAULTS[jobType] ?? "";
+  }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("createJobForm");
   const refreshBtn = document.getElementById("refreshJobsBtn");
+  const jobTypeSelect = document.getElementById("job_type");
 
   refreshBtn.addEventListener("click", fetchJobs);
+  jobTypeSelect.addEventListener("change", syncTargetField);
+  syncTargetField();
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -129,11 +159,9 @@ document.addEventListener("DOMContentLoaded", () => {
       await createJob(payload);
       form.reset();
 
-      // restore defaults
-      document.getElementById("schedule").value = "every_5_minutes";
-      document.getElementById("job_type").value = "http_ping";
-      document.getElementById("target").value = "https://example.com";
-      document.getElementById("is_active").checked = true;
+      // form.reset() restores the selects/inputs to their HTML defaults;
+      // re-sync the target label/placeholder to match.
+      syncTargetField();
 
       await fetchJobs();
     } catch (err) {
@@ -144,3 +172,4 @@ document.addEventListener("DOMContentLoaded", () => {
 
   fetchJobs();
 });
+

@@ -1,3 +1,13 @@
+function escapeHtml(str) {
+    if (str === null || str === undefined) return "";
+    return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+}
+
 async function fetchLogs() {
     const tbody = document.getElementById("logs-tbody");
     tbody.innerHTML = "<tr><td colspan='5'>Loading...</td></tr>";
@@ -19,11 +29,11 @@ async function fetchLogs() {
         for (const log of logs) {
             const tr = document.createElement("tr");
             tr.innerHTML = `
-                <td>${log.id}</td>
-                <td>${log.job_id}</td>
-                <td>${log.status}</td>
-                <td>${log.started_at ?? ""}</td>
-                <td>${log.output ?? ""}</td>
+                <td>${escapeHtml(log.id)}</td>
+                <td>${escapeHtml(log.job_id)}</td>
+                <td>${escapeHtml(log.status)}</td>
+                <td>${escapeHtml(log.started_at ?? "")}</td>
+                <td>${escapeHtml(log.output ?? "")}</td>
             `;
             tbody.appendChild(tr);
         }
@@ -40,3 +50,4 @@ document.addEventListener("DOMContentLoaded", () => {
 
     fetchLogs(); // load on page open
 });
+

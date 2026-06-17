@@ -13,13 +13,26 @@
     <textarea id="description" rows="3"></textarea><br /><br />
 
     <label>Schedule:</label><br />
-    <input id="schedule" type="text" value="every_5_minutes" required /><br /><br />
+    <select id="schedule" required>
+      <option value="every_30_seconds">Every 30 seconds</option>
+      <option value="every_minute">Every minute</option>
+      <option value="every_5_minutes" selected>Every 5 minutes</option>
+      <option value="every_15_minutes">Every 15 minutes</option>
+      <option value="every_30_minutes">Every 30 minutes</option>
+      <option value="every_hour">Every hour</option>
+      <option value="every_2_hours">Every 2 hours</option>
+      <option value="every_6_hours">Every 6 hours</option>
+      <option value="every_12_hours">Every 12 hours</option>
+    </select><br /><br />
 
     <label>Job Type:</label><br />
-    <input id="job_type" type="text" value="http_ping" required /><br /><br />
+    <select id="job_type" required>
+      <option value="http_ping" selected>HTTP Ping</option>
+      <option value="python_script">Python Script</option>
+    </select><br /><br />
 
-    <label>Target (URL or script path):</label><br />
-    <input id="target" type="text" value="https://example.com" /><br /><br />
+    <label id="target-label" for="target">Target URL:</label><br />
+    <input id="target" type="text" value="https://example.com" placeholder="https://example.com" /><br /><br />
 
     <label>
       <input id="is_active" type="checkbox" checked />

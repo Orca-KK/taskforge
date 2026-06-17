@@ -3,6 +3,10 @@ __pycache__/
 *.pyc
 *.pyo
 
+# Editor swap files
+*.swp
+*.swo
+
 # Virtualenv
 venv/
 

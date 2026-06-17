@@ -1,4 +1,4 @@
-# Automation Control Center (FastAPI)
+# TaskForge (FastAPI)
 
 A simple web-based **Automation Jobs** dashboard built with **FastAPI + Jinja2 + SQLite**.
 It lets you:

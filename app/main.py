@@ -8,7 +8,7 @@ from app.routers import jobs
 from app.services.scheduler import start_scheduler
 
 
-app = FastAPI(title="Automation Control Center")
+app = FastAPI(title="TaskForge")
 
 # start background scheduler
 start_scheduler()
@@ -33,7 +33,7 @@ async def read_root(request: Request):
         "base.html",
         {
             "request": request,
-            "title": "Automation Control Center",
+            "title": "TaskForge",
             "page_title": "Dashboard (Coming Soon)",
             "message": "Your FastAPI app is running correctly.",
         },
